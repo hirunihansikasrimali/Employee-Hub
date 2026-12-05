@@ -108,10 +108,56 @@
             </section>
             <footer>EmployeeHub <span>•</span> A simple people management workspace</footer>
         </main>
+        </div>
+
+        <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+            <section class="employee-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="crumb">EMPLOYEE DETAILS</div>
+                    <h2 id="modalTitle">Create profile</h2>
+                </div><button class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+            </div>
+            <form id="employeeForm">
+                <div class="modal-content"><input type="hidden" id="employeeId">
+                    <div class="form-grid">
+                        <div class="field full"><label for="fullName">Full name *</label><input id="fullName" required
+                                placeholder="e.g. Maya Perera"></div>
+                        <div class="field"><label for="email">Email *</label><input id="email" type="email" required
+                                placeholder="maya@company.com"></div>
+                        <div class="field"><label for="phone">Phone</label><input id="phone"
+                                placeholder="+94 77 123 4567"></div>
+                        <div class="field"><label for="department">Department *</label><select id="department" required>
+                                <option value="">Choose department</option>
+                                <option>Engineering</option>
+                                <option>Design</option>
+                                <option>Marketing</option>
+                                <option>Human Resources</option>
+                                <option>Finance</option>
+                                <option>Operations</option>
+                            </select></div>
+                        <div class="field"><label for="designation">Designation *</label><input id="designation"
+                                required placeholder="e.g. Software Engineer"></div>
+                        <div class="field"><label for="employeeType">Employment type</label><select id="employeeType">
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Contract</option>
+                                <option>Intern</option>
+                            </select></div>
+                        <div class="field"><label for="joiningDate">Date of joining *</label><input id="joiningDate"
+                                type="date" required></div>
+                    </div>
+                    <p class="form-note">Demo data is saved in this browser with localStorage.</p>
+                </div>
+                <div class="modal-actions"><button type="button" class="secondary-btn"
+                        id="cancelBtn">Cancel</button><button type="submit" class="primary-btn" id="saveBtn">Save
+                        profile</button></div>
+            </form>
+        </section>
 
         
 
-    </div>
+        </div>
 
 
     <div class="toast-message" id="toastMessage" role="status"></div>
