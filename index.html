@@ -23,6 +23,94 @@
                 </div>
             </div>
         </aside>
+
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <div class="crumb">YOUR WORKSPACE / OVERVIEW</div>
+                    <h1>Dashboard <span class="spark">✧</span></h1>
+                    <p class="muted">A clear view of your people and your team.</p>
+                </div><button class="primary-btn" id="addEmployeeBtn">＋ Add employee</button>
+            </header>
+            <section id="dashboard" class="stats">
+                <div class="stat">
+                    <div class="stat-icon blue-bg">♙</div>
+                    <div class="stat-label">Total employees</div>
+                    <div class="stat-number" id="totalEmployees">0</div><span class="tag blue-tag">● Team
+                        overview</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon purple-bg">▦</div>
+                    <div class="stat-label">Departments</div>
+                    <div class="stat-number" id="totalDepartments">0</div><span class="tag purple-tag">● Company
+                        structure</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon green-bg">✦</div>
+                    <div class="stat-label">New this month</div>
+                    <div class="stat-number" id="newEmployees">0</div><span class="tag green-tag">● Recent
+                        joiners</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon orange-bg">⌕</div>
+                    <div class="stat-label">Employment types</div>
+                    <div class="stat-number" id="typesCount">0</div><span class="tag orange-tag">● Team overview</span>
+                </div>
+            </section>
+            <section class="dashboard-grid">
+                <article class="surface chart-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Team distribution</h2>
+                            <p>Employees by department</p>
+                        </div><span class="mini-label">LIVE OVERVIEW</span>
+                    </div>
+                    <div class="chart-box"><canvas id="departmentChart"></canvas>
+                        <div id="chartFallback" class="chart-fallback">Department statistics will appear here when
+                            Chart.js loads.</div>
+                    </div>
+                </article>
+                <article class="surface intro-panel">
+                    <div class="illustration"><span class="decor-star">✦</span>
+                        <div class="mini-profile">
+                            <div class="mini-face">👩‍💻</div>
+                            <div><b>Your team</b><small>Working together</small></div><span class="check">✓</span>
+                        </div>
+                    </div>
+                    <h2>People make the work.</h2>
+                    <p>EmployeeHub helps you keep employee information organized, discover your team structure, and
+                        manage updates with ease.</p><a href="#directory" class="soft-btn">Explore employees
+                        <span>→</span></a>
+                </article>
+            </section>
+            <section id="directory" class="directory">
+                <div class="directory-heading">
+                    <div>
+                        <div class="crumb">PEOPLE DIRECTORY</div>
+                        <h2>Meet your team <span class="spark">✧</span></h2>
+                        <p class="muted">Browse and manage employee profiles.</p>
+                    </div><button class="primary-btn" id="newProfileBtn">＋ New profile</button>
+                </div>
+                <div class="filters">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search"
+                            placeholder="Search name, email, department or role…"></div><select id="departmentFilter"
+                        class="form-select">
+                        <option value="">All departments</option>
+                    </select><span class="result-count" id="resultCount">0 profiles</span>
+                </div>
+                <div id="employeeGrid" class="employee-grid"></div>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">♙</div>
+                    <h3>No employees found</h3>
+                    <p>Add a profile or try a different search.</p><button class="primary-btn" id="emptyAddBtn">＋ Add
+                        employee</button>
+                </div>
+            </section>
+            <footer>EmployeeHub <span>•</span> A simple people management workspace</footer>
+        </main>
+
+        
+
     </div>
 
 
