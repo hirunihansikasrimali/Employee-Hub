@@ -1,0 +1,11 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f4f7fc;
+    color: #21314d;
+    font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+    font-size: 14px
+}
