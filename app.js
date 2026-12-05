@@ -23,4 +23,44 @@ function readSavedEmployees() {
   }
 }
 
+function saveEmployees() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(employees)); }
+  catch (error) { alert("Browser storage is unavailable. Your changes may not persist."); }
+}
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function initials(name) {
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part[0].toUpperCase()).join("");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toastMessage");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function openModal() {
+  resetForm();
+  modalBackdrop.classList.add("open");
+  modalBackdrop.setAttribute("aria-hidden", "false");
+  document.getElementById("fullName").focus();
+}
+
+function closeModal() {
+  modalBackdrop.classList.remove("open");
+  modalBackdrop.setAttribute("aria-hidden", "true");
+  resetForm();
+}
+
+function resetForm() {
+  form.reset();
+  document.getElementById("employeeId").value = "";
+  document.getElementById("modalTitle").textContent = "Create profile";
+  document.getElementById("saveBtn").textContent = "Save profile";
+  document.getElementById("joiningDate").value = new Date().toISOString().slice(0, 10);
+}
