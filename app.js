@@ -6,10 +6,21 @@ const sampleEmployees = [
   { id: "sample-4", fullName: "Ethan Jay", email: "ethan.jay@company.com", phone: "+94 75 456 7890", department: "Finance", designation: "Finance Assistant", employeeType: "Part-time", joiningDate: "2026-05-22" },
   { id: "sample-5", fullName: "Zara Wijesinghe", email: "zara@company.com", phone: "+94 78 567 8901", department: "Human Resources", designation: "HR Coordinator", employeeType: "Full-time", joiningDate: "2026-11-17" },
   { id: "sample-6", fullName: "Ryan Deen", email: "ryan.deen@company.com", phone: "+94 72 678 9012", department: "Operations", designation: "Operations Associate", employeeType: "Contract", joiningDate: "2024-09-14" }];
-  
+
 let employees = readSavedEmployees();
 let chartInstance = null;
 let toastTimer = null;
 const modalBackdrop = document.getElementById("modalBackdrop");
 const form = document.getElementById("employeeForm");
+
+function readSavedEmployees() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === null ? [...sampleEmployees] : JSON.parse(saved);
+  } catch (error) {
+    console.warn("Could not read saved employee data:", error);
+    return [...sampleEmployees];
+  }
+}
+
 
